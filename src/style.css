@@ -1,0 +1,80 @@
+/* CSS Variables */
+:root {
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f7f9fc;
+  --color-panel: #eef4f9;
+  --color-border: #dce5ee;
+  --color-border-strong: #c2d3e2;
+  --color-text-primary: #172033;
+  --color-text-secondary: #5c6b7f;
+  --color-text-muted: #8694a6;
+  --color-accent: #2fa1d5;
+  --color-accent-strong: #19749e;
+  --color-accent-soft: #eaf6fc;
+  --color-gold: #48657d;
+  --radius: 8px;
+  --radius-sm: 4px;
+  --shadow-soft: 0 20px 56px rgba(23, 32, 51, 0.08);
+  --shadow-panel: 0 14px 34px rgba(23, 32, 51, 0.08);
+  --nav-height: 64px;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 15px;
+}
+
+body {
+  min-width: 320px;
+  font-family: var(--font);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 42%, #f6f8fb 100%);
+  color: var(--color-text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+[id] {
+  scroll-margin-top: calc(var(--nav-height) + 20px);
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fade-in,
+  .hero-scroll-hint {
+    animation: none;
+    transition: none;
+  }
+}
